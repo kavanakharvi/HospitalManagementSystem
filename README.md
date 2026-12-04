@@ -55,3 +55,8 @@ Validation failures return 400 with a JSON error; unknown IDs return 404; delete
 - The frontend is served by Spring Boot from `src/main/resources/static`.
 - Bootstrap CSS is referenced via CDN, so styling requires internet access in the browser.
 - For production use, add authentication, access control, HTTPS, auditing, and privacy protections before storing real patient information.
+
+Live Demo
+https://hospitalmanagementsystem-p8ch.onrender.com/
+
+
