@@ -63,7 +63,7 @@
 
                             <!-- Patient Name -->
                             <div class="mb-3">
-                                <label class="form-label">Patient Name</label>
+                                <label class="form-label" for="patientName">Patient Name</label>
 
                                 <input
                                     class="form-control"
@@ -72,7 +72,7 @@
                                     placeholder="Enter Patient Name"
                                     maxlength="100"
                                     pattern="[A-Za-z]+( [A-Za-z]+)*"
-                                    title="Enter letters only"
+                                    title="Enter letters and spaces only"
                                     required>
 
                                 <small class="text-muted">
@@ -82,7 +82,7 @@
 
                             <!-- Age -->
                             <div class="mb-3">
-                                <label class="form-label">Age (0-120)</label>
+                                <label class="form-label" for="age">Age (0-120)</label>
 
                                 <input
                                     class="form-control"
@@ -91,61 +91,60 @@
                                     placeholder="Enter Age"
                                     min="0"
                                     max="120"
+                                    step="1"
                                     required>
                             </div>
 
                             <!-- Gender Radio Buttons -->
                             <div class="mb-3">
 
-                                <label class="form-label">Gender</label>
+                                <label class="form-label d-block">Gender</label>
 
-                                <div>
-                                    <div class="form-check form-check-inline">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="gender"
-                                            id="male"
-                                            value="Male"
-                                            required>
+                                <div class="form-check form-check-inline">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="gender"
+                                        id="male"
+                                        value="Male"
+                                        required>
 
-                                        <label class="form-check-label" for="male">
-                                            Male
-                                        </label>
-                                    </div>
+                                    <label class="form-check-label" for="male">
+                                        Male
+                                    </label>
+                                </div>
 
-                                    <div class="form-check form-check-inline">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="gender"
-                                            id="female"
-                                            value="Female">
+                                <div class="form-check form-check-inline">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="gender"
+                                        id="female"
+                                        value="Female">
 
-                                        <label class="form-check-label" for="female">
-                                            Female
-                                        </label>
-                                    </div>
+                                    <label class="form-check-label" for="female">
+                                        Female
+                                    </label>
+                                </div>
 
-                                    <div class="form-check form-check-inline">
-                                        <input
-                                            class="form-check-input"
-                                            type="radio"
-                                            name="gender"
-                                            id="other"
-                                            value="Other">
+                                <div class="form-check form-check-inline">
+                                    <input
+                                        class="form-check-input"
+                                        type="radio"
+                                        name="gender"
+                                        id="other"
+                                        value="Other">
 
-                                        <label class="form-check-label" for="other">
-                                            Other
-                                        </label>
-                                    </div>
+                                    <label class="form-check-label" for="other">
+                                        Other
+                                    </label>
                                 </div>
 
                             </div>
 
                             <!-- Admission Date -->
                             <div class="mb-3">
-                                <label class="form-label">Admission Date</label>
+                                <label class="form-label" for="admissionDate">Admission Date</label>
 
                                 <input
                                     class="form-control"
@@ -157,7 +156,7 @@
                             <!-- Ailment Dropdown -->
                             <div class="mb-3">
 
-                                <label class="form-label">Ailment</label>
+                                <label class="form-label" for="ailment">Ailment</label>
 
                                 <select class="form-select" id="ailment" required>
 
@@ -190,12 +189,9 @@
                             <!-- Assigned Doctor Dropdown -->
                             <div class="mb-3">
 
-                                <label class="form-label">Assigned Doctor</label>
+                                <label class="form-label" for="assignedDoctor">Assigned Doctor</label>
 
-                                <select
-                                    class="form-select"
-                                    id="assignedDoctor"
-                                    required>
+                                <select class="form-select" id="assignedDoctor" required>
 
                                     <option value="">Select Doctor</option>
                                     <option value="Dr. Arun">Dr. Arun</option>
@@ -240,7 +236,7 @@
 
                         <span>Patients</span>
 
-                        <button class="btn btn-sm btn-outline-primary" id="refresh">
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="refresh">
                             Refresh
                         </button>
 
@@ -285,7 +281,7 @@
                         <div class="row g-2">
 
                             <div class="col-md-4">
-                                <label class="form-label">Admission From</label>
+                                <label class="form-label" for="start">Admission From</label>
 
                                 <input
                                     type="date"
@@ -294,7 +290,7 @@
                             </div>
 
                             <div class="col-md-4">
-                                <label class="form-label">Admission To</label>
+                                <label class="form-label" for="end">Admission To</label>
 
                                 <input
                                     type="date"
@@ -304,6 +300,7 @@
 
                             <div class="col-md-4 d-flex align-items-end">
                                 <button
+                                    type="button"
                                     class="btn btn-outline-primary w-100"
                                     id="dateReport">
                                     Date Report
@@ -319,6 +316,7 @@
 
                             <div class="col-md-3">
                                 <button
+                                    type="button"
                                     class="btn btn-outline-primary w-100"
                                     id="ailmentReport">
                                     Search Ailment
@@ -335,12 +333,14 @@
                             <div class="col-md-12">
 
                                 <button
+                                    type="button"
                                     class="btn btn-outline-primary"
                                     id="doctorReport">
                                     Search Doctor
                                 </button>
 
                                 <button
+                                    type="button"
                                     class="btn btn-outline-secondary ms-2"
                                     id="allReport">
                                     Show All
@@ -359,43 +359,6 @@
         </div>
 
     </main>
-
-    <!-- Patient Name Validation using JavaScript Event Listener -->
-    <script>
-
-        const patientName = document.getElementById("patientName");
-
-        patientName.addEventListener("input", function () {
-
-            // Remove numbers and special characters immediately
-            this.value = this.value.replace(/[^A-Za-z ]/g, "");
-
-            // Remove extra spaces
-            this.value = this.value.replace(/\s{2,}/g, " ");
-
-        });
-
-        // Validate patient name before submitting
-        document.getElementById("patientForm").addEventListener("submit", function (event) {
-
-            const name = patientName.value.trim();
-
-            const namePattern = /^[A-Za-z]+(?: [A-Za-z]+)*$/;
-
-            if (!namePattern.test(name)) {
-
-                event.preventDefault();
-
-                alert("Please enter a valid patient name using letters only.");
-
-                patientName.focus();
-
-                return false;
-            }
-
-        });
-
-    </script>
 
     <!-- Main JavaScript -->
     <script src="/app.js"></script>
