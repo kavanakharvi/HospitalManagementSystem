@@ -100,10 +100,22 @@ function render(list) {
     `;
 }
 
-// Patient name input validation
+// Patient name validation using eventListener
 $('patientName').addEventListener('input', function () {
+
+    this.value = this.value.replace(/[^A-Za-z ]/g, '');
+
+    this.value = this.value.replace(/\s{2,}/g, ' ');
+
     this.setCustomValidity('');
 });
+
+// Get selected gender
+function getSelectedGender() {
+    return document.querySelector(
+        'input[name="gender"]:checked'
+    )?.value || '';
+}
 
 // Patient form submission
 $('patientForm').addEventListener('submit', async e => {
@@ -115,15 +127,20 @@ $('patientForm').addEventListener('submit', async e => {
     const data = {
         patientName: $('patientName').value.trim(),
         age: Number($('age').value),
-        gender: $('gender').value,
+        gender: getSelectedGender(),
         admissionDate: $('admissionDate').value,
         ailment: $('ailment').value,
-        assignedDoctor: $('assignedDoctor').value.trim()
+        assignedDoctor: $('assignedDoctor').value
     };
 
     // Validate patient name
     if (!/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(data.patientName)) {
-        message('Invalid patient name! Enter letters and spaces only.', 'danger');
+
+        message(
+            'Invalid patient name! Enter letters and spaces only.',
+            'danger'
+        );
+
         $('patientName').focus();
         return;
     }
@@ -140,22 +157,33 @@ $('patientForm').addEventListener('submit', async e => {
         data.age < 0 ||
         data.age > 120
     ) {
-        message('Check all required fields and age range (0–120).', 'danger');
+
+        message(
+            'Check all required fields and age range (0–120).',
+            'danger'
+        );
+
         return;
     }
 
     try {
+
         // Check duplicate patient names
         const allPatients = await api(API);
 
         const duplicate = allPatients.some(p =>
             p.patientName.trim().toLowerCase() ===
-                data.patientName.toLowerCase() &&
+            data.patientName.toLowerCase() &&
             String(p.patientID) !== String(id)
         );
 
         if (duplicate) {
-            message('Patient name already exists! Enter a different name.', 'danger');
+
+            message(
+                'Patient name already exists! Enter a different name.',
+                'danger'
+            );
+
             $('patientName').focus();
             return;
         }
@@ -166,8 +194,10 @@ $('patientForm').addEventListener('submit', async e => {
             body: JSON.stringify(data)
         });
 
-        message(id ? 'Patient updated successfully.' :
-            'Patient registered successfully.');
+        message(
+            id ? 'Patient updated successfully.' :
+                'Patient registered successfully.'
+        );
 
         resetForm();
         await load();
@@ -179,15 +209,24 @@ $('patientForm').addEventListener('submit', async e => {
 
 // Edit patient
 async function edit(id) {
+
     try {
+
         const p = await api(`${API}/${id}`);
 
         $('patientID').value = p.patientID;
         $('patientName').value = p.patientName;
         $('age').value = p.age;
-        $('gender').value = p.gender;
+
+        // Select the correct gender radio button
+        document.querySelectorAll('input[name="gender"]').forEach(radio => {
+            radio.checked = radio.value === p.gender;
+        });
+
         $('admissionDate').value = p.admissionDate;
         $('ailment').value = p.ailment;
+
+        // Select the assigned doctor
         $('assignedDoctor').value = p.assignedDoctor;
 
         $('formTitle').textContent = 'Update Patient';
@@ -211,6 +250,7 @@ async function removePatient(id) {
     if (!confirm(`Delete patient #${id}?`)) return;
 
     try {
+
         await api(`${API}/${id}`, {
             method: 'DELETE'
         });
@@ -225,6 +265,7 @@ async function removePatient(id) {
 
 // Reset form
 function resetForm() {
+
     $('patientForm').reset();
 
     $('patientID').value = '';
