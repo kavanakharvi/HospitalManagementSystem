@@ -46,7 +46,9 @@ async function api(url, opts = {}) {
     }
 
     if (!r.ok) {
-        throw new Error(data?.message || `Request failed (${r.status})`);
+        throw new Error(
+            data?.message || `Request failed (${r.status})`
+        );
     }
 
     return data;
@@ -55,7 +57,10 @@ async function api(url, opts = {}) {
 // Load patients
 async function load(url = API) {
     try {
-        current = await api(url);
+        const result = await api(url);
+
+        current = Array.isArray(result) ? result : [];
+
         render(current);
 
         $('reportMessage').textContent =
@@ -63,6 +68,7 @@ async function load(url = API) {
 
     } catch (e) {
         $('reportMessage').textContent = e.message;
+        console.error('Load error:', e);
     }
 }
 
@@ -76,16 +82,20 @@ function render(list) {
             <td>${escapeHtml(p.patientName)}</td>
             <td>${p.age}</td>
             <td>${escapeHtml(p.gender)}</td>
-            <td>${p.admissionDate}</td>
+            <td>${escapeHtml(p.admissionDate)}</td>
             <td>${escapeHtml(p.ailment)}</td>
             <td>${escapeHtml(p.assignedDoctor)}</td>
             <td>
-                <button class="btn btn-sm btn-outline-primary action-btn"
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-primary action-btn"
                     onclick="edit(${p.patientID})">
                     Edit
                 </button>
 
-                <button class="btn btn-sm btn-outline-danger action-btn"
+                <button
+                    type="button"
+                    class="btn btn-sm btn-outline-danger action-btn"
                     onclick="removePatient(${p.patientID})">
                     Delete
                 </button>
@@ -102,12 +112,8 @@ function render(list) {
 
 // Patient name validation using eventListener
 $('patientName').addEventListener('input', function () {
-
     this.value = this.value.replace(/[^A-Za-z ]/g, '');
-
-    this.value = this.value.replace(/\s{2,}/g, ' ');
-
-    this.setCustomValidity('');
+    this.value = this.value.replace(/\s{2,}/g, ' ').trimStart();
 });
 
 // Get selected gender
@@ -173,7 +179,7 @@ $('patientForm').addEventListener('submit', async e => {
 
         const duplicate = allPatients.some(p =>
             p.patientName.trim().toLowerCase() ===
-            data.patientName.toLowerCase() &&
+                data.patientName.toLowerCase() &&
             String(p.patientID) !== String(id)
         );
 
@@ -195,14 +201,17 @@ $('patientForm').addEventListener('submit', async e => {
         });
 
         message(
-            id ? 'Patient updated successfully.' :
-                'Patient registered successfully.'
+            id
+                ? 'Patient updated successfully.'
+                : 'Patient registered successfully.'
         );
 
         resetForm();
+
         await load();
 
     } catch (err) {
+        console.error('Save error:', err);
         message(err.message, 'danger');
     }
 });
@@ -240,6 +249,7 @@ async function edit(id) {
         });
 
     } catch (e) {
+        console.error('Edit error:', e);
         message(e.message, 'danger');
     }
 }
@@ -256,9 +266,11 @@ async function removePatient(id) {
         });
 
         message('Patient deleted successfully.');
+
         await load();
 
     } catch (e) {
+        console.error('Delete error:', e);
         message(e.message, 'danger');
     }
 }
@@ -298,7 +310,7 @@ $('dateReport').onclick = () => {
     }
 
     load(
-        `${API}/reports/admissions?start=${$('start').value}&end=${$('end').value}`
+        `${API}/reports/admissions?start=${encodeURIComponent($('start').value)}&end=${encodeURIComponent($('end').value)}`
     );
 };
 
