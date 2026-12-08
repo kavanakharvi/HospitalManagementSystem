@@ -1,31 +1,165 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hospital Management</title>
+    <title>CarePoint Hospital Management</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="/style.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f2f6fa;
+        }
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 56px);
+        }
+
+        .sidebar {
+            width: 230px;
+            flex-shrink: 0;
+            background: #123c5a;
+            padding: 20px 12px;
+        }
+
+        .sidebar h5 {
+            color: white;
+            padding: 10px;
+        }
+
+        .sidebar button {
+            width: 100%;
+            text-align: left;
+            color: white;
+            border: 0;
+            background: transparent;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+
+        .sidebar button:hover,
+        .sidebar button.active {
+            background: #0d9488;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .stat {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .report-detail {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .sidebar h5 {
+                width: 100%;
+            }
+
+            .sidebar button {
+                width: auto;
+                flex: 1;
+                text-align: center;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #individualReportResult,
+            #individualReportResult * {
+                visibility: visible;
+            }
+
+            #individualReportResult {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-dark">
-        <div class="container">
-            <span class="navbar-brand fw-bold">✚ CarePoint Hospital</span>
-            <span class="text-white">Patient Management Portal</span>
-        </div>
-    </nav>
+<nav class="navbar navbar-dark" style="background:#123c5a">
+    <div class="container-fluid px-4">
+        <span class="navbar-brand fw-bold">✚ CarePoint Hospital</span>
+        <span class="text-white">Patient Management Portal</span>
+    </div>
+</nav>
 
-    <main class="container py-4">
+<div class="layout">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar no-print">
+        <h5>Menu</h5>
+
+        <button type="button" class="active" data-section="addSection">
+            + Add Patient
+        </button>
+
+        <button type="button" data-section="recordsSection">
+            ☷ Patient Records
+        </button>
+
+        <button type="button" data-section="reportsSection">
+            ▤ Reports
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
 
         <!-- Dashboard -->
         <div class="row g-3 mb-4">
-
             <div class="col-md-4">
                 <div class="stat">
                     <small>Total Patients</small>
@@ -35,333 +169,327 @@
 
             <div class="col-md-8">
                 <div class="stat">
-                    <h5>Patient records and admission reports</h5>
+                    <h5>Patient Management System</h5>
                     <p class="mb-0">
-                        Create, edit, search and remove patient records.
+                        Register patients, manage records and generate reports.
                     </p>
                 </div>
             </div>
-
         </div>
 
-        <div class="row g-4">
-
-            <!-- Patient Registration -->
-            <div class="col-lg-4">
-
-                <div class="card shadow-sm">
-
-                    <div class="card-header" id="formTitle">
-                        Register Patient
-                    </div>
-
-                    <div class="card-body">
-
-                        <form id="patientForm">
-
-                            <input type="hidden" id="patientID">
-
-                            <!-- Patient Name -->
-                            <div class="mb-3">
-                                <label class="form-label" for="patientName">Patient Name</label>
-
-                                <input
-                                    class="form-control"
-                                    id="patientName"
-                                    type="text"
-                                    placeholder="Enter Patient Name"
-                                    maxlength="100"
-                                    pattern="[A-Za-z]+( [A-Za-z]+)*"
-                                    title="Enter letters and spaces only"
-                                    required>
-
-                                <small class="text-muted">
-                                    Only uppercase and lowercase letters are allowed.
-                                </small>
-                            </div>
-
-                            <!-- Age -->
-                            <div class="mb-3">
-                                <label class="form-label" for="age">Age (0-120)</label>
-
-                                <input
-                                    class="form-control"
-                                    id="age"
-                                    type="number"
-                                    placeholder="Enter Age"
-                                    min="0"
-                                    max="120"
-                                    step="1"
-                                    required>
-                            </div>
-
-                            <!-- Gender Radio Buttons -->
-                            <div class="mb-3">
-
-                                <label class="form-label d-block">Gender</label>
-
-                                <div class="form-check form-check-inline">
-                                    <input
-                                        class="form-check-input"
-                                        type="radio"
-                                        name="gender"
-                                        id="male"
-                                        value="Male"
-                                        required>
-
-                                    <label class="form-check-label" for="male">
-                                        Male
-                                    </label>
-                                </div>
-
-                                <div class="form-check form-check-inline">
-                                    <input
-                                        class="form-check-input"
-                                        type="radio"
-                                        name="gender"
-                                        id="female"
-                                        value="Female">
-
-                                    <label class="form-check-label" for="female">
-                                        Female
-                                    </label>
-                                </div>
-
-                                <div class="form-check form-check-inline">
-                                    <input
-                                        class="form-check-input"
-                                        type="radio"
-                                        name="gender"
-                                        id="other"
-                                        value="Other">
-
-                                    <label class="form-check-label" for="other">
-                                        Other
-                                    </label>
-                                </div>
-
-                            </div>
-
-                            <!-- Admission Date -->
-                            <div class="mb-3">
-                                <label class="form-label" for="admissionDate">Admission Date</label>
-
-                                <input
-                                    class="form-control"
-                                    id="admissionDate"
-                                    type="date"
-                                    required>
-                            </div>
-
-                            <!-- Ailment Dropdown -->
-                            <div class="mb-3">
-
-                                <label class="form-label" for="ailment">Ailment</label>
-
-                                <select class="form-select" id="ailment" required>
-
-                                    <option value="">Select Ailment</option>
-                                    <option value="Fever">Fever</option>
-                                    <option value="Cold">Cold</option>
-                                    <option value="Cough">Cough</option>
-                                    <option value="Headache">Headache</option>
-                                    <option value="Diabetes">Diabetes</option>
-                                    <option value="Blood Pressure">Blood Pressure</option>
-                                    <option value="Heart Disease">Heart Disease</option>
-                                    <option value="Asthma">Asthma</option>
-                                    <option value="Malaria">Malaria</option>
-                                    <option value="Dengue">Dengue</option>
-                                    <option value="Typhoid">Typhoid</option>
-                                    <option value="COVID-19">COVID-19</option>
-                                    <option value="Fracture">Fracture</option>
-                                    <option value="Arthritis">Arthritis</option>
-                                    <option value="Allergy">Allergy</option>
-                                    <option value="Stomach Pain">Stomach Pain</option>
-                                    <option value="Food Poisoning">Food Poisoning</option>
-                                    <option value="Kidney Disease">Kidney Disease</option>
-                                    <option value="Skin Infection">Skin Infection</option>
-                                    <option value="Eye Infection">Eye Infection</option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- Assigned Doctor Dropdown -->
-                            <div class="mb-3">
-
-                                <label class="form-label" for="assignedDoctor">Assigned Doctor</label>
-
-                                <select class="form-select" id="assignedDoctor" required>
-
-                                    <option value="">Select Doctor</option>
-                                    <option value="Dr. Arun">Dr. Arun</option>
-                                    <option value="Dr. Priya">Dr. Priya</option>
-                                    <option value="Dr. Rahul">Dr. Rahul</option>
-                                    <option value="Dr. Sneha">Dr. Sneha</option>
-                                    <option value="Dr. Kumar">Dr. Kumar</option>
-
-                                </select>
-
-                            </div>
-
-                            <!-- Buttons -->
-                            <button
-                                type="submit"
-                                class="btn btn-primary w-100"
-                                id="saveBtn">
-                                Save Patient
-                            </button>
-
-                            <button
-                                type="button"
-                                class="btn btn-outline-secondary w-100 mt-2 d-none"
-                                id="cancelEdit">
-                                Cancel Edit
-                            </button>
-
-                        </form>
-
-                        <div id="message" class="mt-3"></div>
-
-                    </div>
+        <!-- Add Patient Section -->
+        <section id="addSection" class="page-section active">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold" id="formTitle">
+                    Register Patient
                 </div>
-            </div>
 
-            <!-- Patient Records -->
-            <div class="col-lg-8">
+                <div class="card-body">
+                    <form id="patientForm">
 
-                <div class="card shadow-sm">
+                        <input type="hidden" id="patientID">
 
-                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div class="mb-3">
+                            <label class="form-label" for="patientName">Patient Name</label>
+                            <input
+                                class="form-control"
+                                id="patientName"
+                                type="text"
+                                placeholder="Enter Patient Name"
+                                maxlength="100"
+                                pattern="[A-Za-z]+( [A-Za-z]+)*"
+                                title="Enter letters only, with single spaces between words"
+                                required>
+                            <small class="text-muted">
+                                Only letters and spaces between words are allowed.
+                            </small>
+                        </div>
 
-                        <span>Patients</span>
+                        <div class="mb-3">
+                            <label class="form-label" for="age">Age (0-120)</label>
+                            <input
+                                class="form-control"
+                                id="age"
+                                type="number"
+                                placeholder="Enter Age"
+                                min="0"
+                                max="120"
+                                step="1"
+                                required>
+                        </div>
 
-                        <button type="button" class="btn btn-sm btn-outline-primary" id="refresh">
-                            Refresh
+                        <div class="mb-3">
+                            <label class="form-label d-block">Gender</label>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio"
+                                       name="gender" id="male" value="Male" required>
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio"
+                                       name="gender" id="female" value="Female">
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio"
+                                       name="gender" id="other" value="Other">
+                                <label class="form-check-label" for="other">Other</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="admissionDate">Admission Date</label>
+                            <input class="form-control" id="admissionDate"
+                                   type="date" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="ailment">Ailment</label>
+                            <select class="form-select" id="ailment" required>
+                                <option value="">Select Ailment</option>
+                                <option>Fever</option>
+                                <option>Cold</option>
+                                <option>Cough</option>
+                                <option>Headache</option>
+                                <option>Diabetes</option>
+                                <option>Blood Pressure</option>
+                                <option>Heart Disease</option>
+                                <option>Asthma</option>
+                                <option>Malaria</option>
+                                <option>Dengue</option>
+                                <option>Typhoid</option>
+                                <option>COVID-19</option>
+                                <option>Fracture</option>
+                                <option>Arthritis</option>
+                                <option>Allergy</option>
+                                <option>Stomach Pain</option>
+                                <option>Food Poisoning</option>
+                                <option>Kidney Disease</option>
+                                <option>Skin Infection</option>
+                                <option>Eye Infection</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="assignedDoctor">Assigned Doctor</label>
+                            <select class="form-select" id="assignedDoctor" required>
+                                <option value="">Select Doctor</option>
+                                <option>Dr. Arun</option>
+                                <option>Dr. Priya</option>
+                                <option>Dr. Rahul</option>
+                                <option>Dr. Sneha</option>
+                                <option>Dr. Kumar</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100" id="saveBtn">
+                            Save Patient
                         </button>
 
-                    </div>
+                        <button type="button"
+                                class="btn btn-outline-secondary w-100 mt-2 d-none"
+                                id="cancelEdit">
+                            Cancel Edit
+                        </button>
+                    </form>
 
-                    <div class="card-body">
-
-                        <div class="table-responsive">
-
-                            <table class="table table-hover align-middle">
-
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Name</th>
-                                        <th>Age</th>
-                                        <th>Gender</th>
-                                        <th>Date</th>
-                                        <th>Ailment</th>
-                                        <th>Doctor</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody id="rows"></tbody>
-
-                            </table>
-
-                        </div>
-                    </div>
+                    <div id="message" class="mt-3"></div>
                 </div>
-
-                <!-- Reports -->
-                <div class="card shadow-sm mt-4">
-
-                    <div class="card-header">
-                        Reports
-                    </div>
-
-                    <div class="card-body">
-
-                        <div class="row g-2">
-
-                            <div class="col-md-4">
-                                <label class="form-label" for="start">Admission From</label>
-
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="start">
-                            </div>
-
-                            <div class="col-md-4">
-                                <label class="form-label" for="end">Admission To</label>
-
-                                <input
-                                    type="date"
-                                    class="form-control"
-                                    id="end">
-                            </div>
-
-                            <div class="col-md-4 d-flex align-items-end">
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-primary w-100"
-                                    id="dateReport">
-                                    Date Report
-                                </button>
-                            </div>
-
-                            <div class="col-md-5">
-                                <input
-                                    class="form-control"
-                                    id="ailmentFilter"
-                                    placeholder="Filter by ailment">
-                            </div>
-
-                            <div class="col-md-3">
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-primary w-100"
-                                    id="ailmentReport">
-                                    Search Ailment
-                                </button>
-                            </div>
-
-                            <div class="col-md-4">
-                                <input
-                                    class="form-control"
-                                    id="doctorFilter"
-                                    placeholder="Filter by doctor">
-                            </div>
-
-                            <div class="col-md-12">
-
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-primary"
-                                    id="doctorReport">
-                                    Search Doctor
-                                </button>
-
-                                <button
-                                    type="button"
-                                    class="btn btn-outline-secondary ms-2"
-                                    id="allReport">
-                                    Show All
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <div id="reportMessage" class="small mt-3"></div>
-
-                    </div>
-                </div>
-
             </div>
-        </div>
+        </section>
+
+        <!-- Patient Records Section -->
+        <section id="recordsSection" class="page-section">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Patient Records</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="refresh">
+                        Refresh
+                    </button>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Date</th>
+                                    <th>Ailment</th>
+                                    <th>Doctor</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Section -->
+        <section id="reportsSection" class="page-section">
+
+            <h4 class="mb-3">Patient Reports</h4>
+
+            <!-- Individual Patient Report -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header fw-bold">
+                    Individual Patient Report
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label class="form-label" for="patientReportID">
+                                Select Patient
+                            </label>
+                            <select class="form-select" id="patientReportID">
+                                <option value="">Select Patient ID - Name</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-primary w-100"
+                                    id="individualReportBtn">
+                                Generate Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="individualReportResult" class="mt-4"></div>
+
+                    <button type="button" class="btn btn-outline-dark mt-3 d-none no-print"
+                            id="printIndividualReport">
+                        Print / Save as PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Date Report -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header fw-bold">Admission Date Report</div>
+
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label" for="start">Admission From</label>
+                            <input type="date" class="form-control" id="start">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label" for="end">Admission To</label>
+                            <input type="date" class="form-control" id="end">
+                        </div>
+
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-outline-primary w-100"
+                                    id="dateReport">
+                                Date Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ailment Report -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header fw-bold">Ailment Report</div>
+
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label class="form-label" for="ailmentFilter">
+                                Select Ailment
+                            </label>
+                            <select class="form-select" id="ailmentFilter">
+                                <option value="">Select Ailment</option>
+                                <option>Fever</option>
+                                <option>Cold</option>
+                                <option>Cough</option>
+                                <option>Headache</option>
+                                <option>Diabetes</option>
+                                <option>Blood Pressure</option>
+                                <option>Heart Disease</option>
+                                <option>Asthma</option>
+                                <option>Malaria</option>
+                                <option>Dengue</option>
+                                <option>Typhoid</option>
+                                <option>COVID-19</option>
+                                <option>Fracture</option>
+                                <option>Arthritis</option>
+                                <option>Allergy</option>
+                                <option>Stomach Pain</option>
+                                <option>Food Poisoning</option>
+                                <option>Kidney Disease</option>
+                                <option>Skin Infection</option>
+                                <option>Eye Infection</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-outline-primary w-100"
+                                    id="ailmentReport">
+                                Search Ailment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctor Report -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header fw-bold">Doctor Report</div>
+
+                <div class="card-body">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-8">
+                            <label class="form-label" for="doctorFilter">
+                                Select Doctor
+                            </label>
+                            <select class="form-select" id="doctorFilter">
+                                <option value="">Select Doctor</option>
+                                <option>Dr. Arun</option>
+                                <option>Dr. Priya</option>
+                                <option>Dr. Rahul</option>
+                                <option>Dr. Sneha</option>
+                                <option>Dr. Kumar</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <button type="button" class="btn btn-outline-primary w-100"
+                                    id="doctorReport">
+                                Search Doctor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Patients Report -->
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold">All Patients Report</div>
+                <div class="card-body">
+                    <button type="button" class="btn btn-outline-secondary"
+                            id="allReport">
+                        Show All Patients
+                    </button>
+                </div>
+            </div>
+
+            <div id="reportMessage" class="small mt-3"></div>
+        </section>
 
     </main>
+</div>
 
-    <!-- Main JavaScript -->
-    <script src="/app.js"></script>
-
+<script src="/app.js"></script>
 </body>
 </html>
