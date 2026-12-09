@@ -228,3 +228,36 @@ This project is developed for academic and educational purposes..
 
 <img width="1757" height="965" alt="hospital6" src="https://github.com/user-attachments/assets/81ea2f89-be49-4352-a3f4-6a2e786e0420" />
 
+
+ADD Patients
+<img width="1900" height="962" alt="updated1" src="https://github.com/user-attachments/assets/19b0f7d3-b553-4db6-bbf8-2d9c5578b97e" />
+
+
+
+
+Individual Report
+
+<img width="1647" height="870" alt="updated2" src="https://github.com/user-attachments/assets/eb505a6d-52ac-4ef1-8d2f-13a7f49f911f" />
+
+
+
+
+All Patient Record
+
+<img width="1902" height="921" alt="updated3" src="https://github.com/user-attachments/assets/ac0c60eb-7544-4da6-aaf9-9a057d48e998" />
+
+
+Report
+
+<img width="1812" height="907" alt="updated4" src="https://github.com/user-attachments/assets/a248e7a2-cf2a-4eed-a034-38cb85f7380a" />
+
+
+
+Delete Patient
+
+<img width="1890" height="957" alt="updated5" src="https://github.com/user-attachments/assets/d60902e9-4999-4f4d-a7a0-8eb1f27b4d86" />
+
+
+Update Patient
+
+<img width="1895" height="967" alt="updated6" src="https://github.com/user-attachments/assets/4717be3f-0f43-4978-aeb2-d0568751190d" />
