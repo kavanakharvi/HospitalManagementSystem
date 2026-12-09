@@ -81,7 +81,7 @@ Hospital-Management-System/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Hospital-Management-System.git
+git clone https://github.com/kavanakharvi/HospitalManagementSystem
 ```
 
 
