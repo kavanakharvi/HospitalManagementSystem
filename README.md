@@ -84,16 +84,9 @@ Hospital-Management-System/
 git clone https://github.com/YOUR-USERNAME/Hospital-Management-System.git
 ```
 
-### 2. Open in Eclipse
 
-1. Open Eclipse IDE.
-2. Select **File → Import**.
-3. Choose **Maven → Existing Maven Projects**.
-4. Select the extracted project folder.
-5. Click Finish.
-6. Wait for Maven dependencies to download.
 
-### 3. Configure MySQL
+### 2. Configure MySQL
 
 Create the database:
 
@@ -101,7 +94,7 @@ Create the database:
 CREATE DATABASE hospital_management;
 ```
 
-### 4. Configure Database Credentials
+### 3. Configure Database Credentials
 
 Open:
 
@@ -120,7 +113,7 @@ spring.jpa.show-sql=false
 
 Alternatively, configure the `DB_USERNAME` and `DB_PASSWORD` environment variables if your application properties use them.
 
-### 5. Run the Application
+### 4. Run the Application
 
 Run:
 
@@ -128,7 +121,7 @@ Run:
 
 as **Java Application** in Eclipse.
 
-### 6. Open in Browser
+### 5. Open in Browser
 
 ```text
 http://localhost:8080
